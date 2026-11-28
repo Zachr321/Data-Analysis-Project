@@ -1,0 +1,8 @@
+label,with _guess (val),without _guess (val),with _guess (test),without _guess (test)
+toxic,0.9798,0.9798,0.9657,0.9656
+severe_toxic,0.99,0.9898,0.9845,0.9847
+obscene,0.9914,0.9913,0.9791,0.9791
+threat,0.9915,0.9915,0.9924,0.9924
+insult,0.9854,0.9853,0.9735,0.9734
+identity_hate,0.9819,0.9806,0.9862,0.9861
+mean,0.9867,0.9864,0.9802,0.9802

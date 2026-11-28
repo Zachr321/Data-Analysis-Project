@@ -40,7 +40,7 @@
   "position_embedding_type": "absolute",
   "problem_type": "multi_label_classification",
   "tie_word_embeddings": true,
-  "transformers_version": "5.22.2",
+  "transformers_version": "5.20.2",
   "type_vocab_size": 2,
   "use_cache": true,
   "vocab_size": 30522
