@@ -25,10 +25,14 @@ The pipeline: preprocessing that undoes hidden swear words (`f.u.c.k`, `sh1t`) â
 
 ## Quick start
 
+Requirements: Python 3.10 or newer (we used 3.12) and [Git LFS](https://git-lfs.com) for the saved BERT model.
+
 ```bash
+git lfs install             # once, before cloning; already cloned? run `git lfs pull` inside the repo instead
 git clone https://github.com/Zachr321/Data-Analysis-Project.git
 cd Data-Analysis-Project
 python -m pip install -r requirements.txt
+python -m pip install jupyter   # to run the notebooks outside VS Code
 python preprocess.py        # always first (about 2 minutes): writes the cleaned data to out/
 ```
 
@@ -62,6 +66,7 @@ Extras:
 
 ```bash
 python tsne_bert.py --model preds/bert_best --data out --out results/tsne_bert.png      # t-SNE of BERT sentence vectors
+curl -o ldnoobw_en.txt https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/master/en   # profanity list for the slang test
 python slang_fasttext.py --data out --profanity ldnoobw_en.txt --out slang     # fastText slang detection test
 python guess_ablation.py --data out --preds preds                               # TF-IDF + LR with vs without the _guess tokens
 ```
