@@ -51,7 +51,7 @@ python train_bert.py --data out --preds preds --pos-weight --tag bert_pw   # rar
 
 The BERT model downloads its weights on first use and is much faster with a supported GPU.
 
-The saved BERT predictions (`preds/bert_*.csv`, `preds/bert_pw_*.csv`) come from Kaggle T4 runs on the final preprocessing (Nov 25); the training log with per-epoch validation AUC is in `results/bert_training_log.txt`.
+The saved BERT predictions (`preds/bert_*.csv`, `preds/bert_pw_*.csv`) and the saved model `preds/bert_best/` come from Kaggle T4 runs on the final preprocessing (Nov 25); the training log with per-epoch validation AUC is in `results/bert_training_log.txt`.
 
 Note: `out/train_clean.csv` and `out/test_clean.csv` are stored with Git LFS. Always run `python preprocess.py` first (about 2 minutes) so they match the current `preprocess.py`.
 
@@ -62,17 +62,12 @@ python evaluate.py --pred preds/tfidf_lr_test.csv preds/bert_test.csv --truth ou
                    --val-pred preds/tfidf_lr_val.csv preds/bert_val.csv --val-truth out/train_clean.csv
 ```
 
-Ensemble (needs the four model outputs above: tfidf_lr, tfidf_nbsvm, bert, bert_pw). Rank-averages the models with per-label weights and cut-offs chosen on the validation fold, then prints test AUC / precision / recall / F1 / BCR:
-
-```bash
-python ensemble.py --preds preds --data out
-```
-
 Extras:
 
 ```bash
 python tsne_bert.py --model preds/bert_best --data out --out results/tsne_bert.png      # t-SNE of BERT sentence vectors
 python slang_fasttext.py --data out --profanity ldnoobw_en.txt --out slang     # fastText slang detection test
+python guess_ablation.py --data out --preds preds                               # TF-IDF + LR with vs without the _guess tokens
 ```
 
 ## Project Structure
@@ -80,6 +75,7 @@ python slang_fasttext.py --data out --profanity ldnoobw_en.txt --out slang     #
 ```
 Data-Analysis-Project/
 ├── Notebook.ipynb              # Main analysis notebook
+├── report_notebook.ipynb       # Every step and number used in the final report, with outputs
 ├── requirements.txt            # Python dependencies
 ├── train.csv/train.csv         # Training data (159,571 comments)
 ├── test.csv/test.csv           # Test data
